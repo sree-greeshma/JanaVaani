@@ -1,124 +1,138 @@
 const messages = document.getElementById('messages');
+const form = document.getElementById('chatForm');
 const input = document.getElementById('queryInput');
-const sendButton = document.getElementById('sendButton');
 const micButton = document.getElementById('micButton');
 const languageSelect = document.getElementById('language');
 const status = document.getElementById('status');
 
-const answers = {
-  'scheme': 'किसान सम्मान निधि, प्रधानमंत्री फसल बीमा योजना, राज्य कृषि विभाग की योजनाएँ और किसान क्रेडिट कार्ड देखें। आधिकारिक योजना की पात्रता और आवेदन के लिए अपने नजदीकी कृषि कार्यालय या सरकारी पोर्टल पर जाँच करें।',
-  'ayushman': 'आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना के लिए आधार या पहचान पत्र, पात्रता से जुड़ा राशन कार्ड/पारिवारिक दस्तावेज़ और आयुष्मान कार्ड से संबंधित जानकारी हो सकती है। पात्रता verify करने के लिए mera.pmjay.gov.in पर जाएँ या आयुष्मान मित्र से संपर्क करें।',
-  'school': 'स्कूल दाखिले के लिए जन्म प्रमाण पत्र, आधार कार्ड, निवास प्रमाण पत्र, पिछले स्कूल का स्थानांतरण प्रमाण पत्र (यदि लागू हो), फोटो और अभिभावक का पहचान पत्र तैयार रखें। प्रत्येक स्कूल की आयु-सीमा और अंतिम तिथि अलग हो सकती है।',
-  'emergency': 'तुरंत खतरा हो तो 112 पर कॉल करें। गंभीर स्वास्थ्य समस्या में 108 पर कॉल करें। आग लगने पर 101, पुलिस सहायता के लिए 100 या महिला हेल्पलाइन के लिए 181 पर सहायता लें। आधिकारिक स्थानीय निर्देशों का पालन करें।',
-  'default': 'मैंने आपका सवाल समझा। यह एक प्रारंभिक प्रोटोटाइप है, इसलिए मैं सामान्य जानकारी दे रहा हूँ। योजनाओं, दस्तावेज़ों या पात्रता की पुष्टि आधिकारिक सरकारी वेबसाइट या संबंधित कार्यालय से करें।'
+const replies = {
+  'hi-IN': {
+    greeting: 'नमस्ते! मैं जनावाणी हूँ। सरकारी योजनाओं, स्कूल दाखिले या आपात मदद के बारे में पूछें।',
+    farming: 'किसान सम्मान निधि, प्रधानमंत्री फसल बीमा योजना और राज्य कृषि योजनाओं के बारे में जानकारी लें। पात्रता और आवेदन की पुष्टि आधिकारिक कृषि विभाग या सरकारी पोर्टल से करें।',
+    health: 'आयुष्मान भारत योजना की पात्रता और दस्तावेज़ परिवार तथा राज्य के अनुसार अलग हो सकते हैं। कृपया आधिकारिक PM-JAY वेबसाइट या नज़दीकी आयुष्मान मित्र से पुष्टि करें।',
+    school: 'स्कूल दाखिले में आम तौर पर बच्चे की उम्र का प्रमाण, पता, फोटो और पिछले स्कूल का रिकॉर्ड (यदि लागू हो) माँगा जा सकता है। स्कूल से सूची और अंतिम तारीख की पुष्टि करें।',
+    emergency: 'तत्काल खतरे में भारत का आपातकालीन नंबर 112 मिलाएँ। स्वास्थ्य आपात स्थिति में स्थानीय एम्बुलेंस सेवा से संपर्क करें और आधिकारिक निर्देशों का पालन करें।',
+    fallback: 'मैं इस सवाल का भरोसेमंद जवाब अभी नहीं दे पा रहा हूँ। कृपया संबंधित सरकारी विभाग या आधिकारिक वेबसाइट से जानकारी की पुष्टि करें।'
+  },
+  'en-IN': {
+    greeting: 'Hello! I’m JanaVaani. Ask me about public schemes, school admissions, or emergency help.',
+    farming: 'You can explore PM-KISAN, the Pradhan Mantri Fasal Bima Yojana, and state agriculture schemes. Confirm current eligibility and application details with an official agriculture department or government portal.',
+    health: 'Ayushman Bharat (PM-JAY) eligibility and required documents can vary by household and state. Please verify details on the official PM-JAY website or with an Ayushman Mitra.',
+    school: 'School admission may require proof of age, address, a photo, and previous school records where applicable. Ask the school for its current document list and deadlines.',
+    emergency: 'For an immediate emergency in India, call 112. For a medical emergency, contact your local ambulance service and follow official instructions.',
+    fallback: 'I can’t provide a reliable answer to that yet. Please confirm details with the relevant government department or official website.'
+  }
 };
 
-function escapeHtml(value) {
-  const div = document.createElement('div');
-  div.textContent = value;
-  return div.innerHTML;
+function localizedReply(query) {
+  const lang = languageSelect.value;
+  const table = replies[lang] || replies['hi-IN'];
+  const q = query.toLocaleLowerCase();
+  let key = 'fallback';
+  if (/किसान|खेती|कृषि|फसल|farmer|farming|agri|crop/.test(q)) key = 'farming';
+  else if (/आयुष्मान|health|hospital|बीमा|insurance|स्वास्थ्य/.test(q)) key = 'health';
+  else if (/स्कूल|दाखिला|education|school|admission|पढ़ाई/.test(q)) key = 'school';
+  else if (/आपात|emergency|112|108|आग|पुलिस|मदद/.test(q)) key = 'emergency';
+  // Hindi and English have curated sample replies. Other language selections are
+  // retained for speech recognition/synthesis, while demo responses stay Hindi.
+  return table[key];
 }
 
 function addMessage(text, role) {
   const article = document.createElement('article');
-  article.className = `message ${role}`;
-
-  const avatar = role === 'assistant'
-    ? '<div class="avatar" aria-hidden="true">J</div>'
-    : '';
-
-  const safeText = escapeHtml(text);
-  article.innerHTML = `${avatar}<div class="bubble"><p>${safeText}</p>${role === 'assistant' ? `<button class="speaker" type="button" data-speak="${safeText}" aria-label="Read message aloud">▶</button>` : ''}</div>`;
+  article.className = `message ${role === 'assistant' ? 'assistant-message' : 'user-message'}`;
+  if (role === 'assistant') {
+    const avatar = document.createElement('span');
+    avatar.className = 'message-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = 'ज';
+    article.appendChild(avatar);
+  }
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  const paragraph = document.createElement('p');
+  paragraph.textContent = text;
+  bubble.appendChild(paragraph);
+  if (role === 'assistant') {
+    const speakButton = document.createElement('button');
+    speakButton.className = 'speak-button';
+    speakButton.type = 'button';
+    speakButton.setAttribute('aria-label', 'Read answer aloud');
+    speakButton.textContent = '🔊';
+    speakButton.addEventListener('click', () => speak(text));
+    bubble.appendChild(speakButton);
+  }
+  article.appendChild(bubble);
   messages.appendChild(article);
   messages.scrollTop = messages.scrollHeight;
 }
 
-function findAnswer(query) {
-  const text = query.toLowerCase();
-  if (/किसान|खेती|कृषि|फसल|farmer|agri|crop/.test(text)) return answers.scheme;
-  if (/आयुष्मान|health|hospital|बीमा|insurance/.test(text)) return answers.ayushman;
-  if (/स्कूल|दाखिला|education|school|admission/.test(text)) return answers.school;
-  if (/आपात|emergency|112|108|आग|पुलिस/.test(text)) return answers.emergency;
-  return answers.default;
-}
-
-function submitQuery() {
-  const query = input.value.trim();
+function submitQuestion(question) {
+  const query = question.trim();
   if (!query) return;
   addMessage(query, 'user');
   input.value = '';
-  status.textContent = 'जनावाणी उत्तर तैयार कर रही है...';
-
+  status.textContent = 'Preparing a sample response…';
   window.setTimeout(() => {
-    const answer = findAnswer(query);
-    addMessage(answer, 'assistant');
-    status.textContent = '';
-  }, 450);
+    addMessage(localizedReply(query), 'assistant');
+    status.textContent = 'Sample response — verify details with an official source.';
+  }, 300);
 }
 
-sendButton.addEventListener('click', submitQuery);
-input.addEventListener('keydown', event => {
-  if (event.key === 'Enter') submitQuery();
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  submitQuestion(input.value);
 });
 
 document.querySelectorAll('[data-query]').forEach(button => {
-  button.addEventListener('click', () => {
-    input.value = button.dataset.query;
-    submitQuery();
-  });
+  button.addEventListener('click', () => submitQuestion(button.dataset.query));
 });
 
 messages.addEventListener('click', event => {
-  const button = event.target.closest('[data-speak]');
-  if (!button) return;
-  const message = button.dataset.speak.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-  speak(message);
+  const button = event.target.closest('.speak-button');
+  if (!button || button.dataset.bound === 'true') return;
+  const text = button.parentElement.querySelector('p')?.textContent;
+  if (text) speak(text);
 });
 
 function speak(text) {
   if (!('speechSynthesis' in window)) {
-    status.textContent = 'इस ब्राउ���़र में आवाज़ सुनाने की सुविधा उपलब्ध नहीं है।';
+    status.textContent = 'Speech playback is not available in this browser.';
     return;
   }
-  speechSynthesis.cancel();
+  window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = languageSelect.value;
   utterance.rate = 0.92;
-  speechSynthesis.speak(utterance);
+  window.speechSynthesis.speak(utterance);
 }
 
-if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const recognition = new Recognition();
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
   recognition.continuous = false;
   recognition.interimResults = false;
-
   micButton.addEventListener('click', () => {
-    recognition.lang = languageSelect.value;
-    recognition.start();
+    try {
+      recognition.lang = languageSelect.value;
+      recognition.start();
+    } catch (error) {
+      status.textContent = 'Microphone is already active. Please finish speaking.';
+    }
   });
-
   recognition.onstart = () => {
     micButton.classList.add('listening');
-    micButton.setAttribute('aria-label', 'Listening');
-    status.textContent = 'सुन रहा है... बोलिए';
+    status.textContent = 'Listening… speak now.';
   };
-
-  recognition.onresult = event => {
-    input.value = event.results[0][0].transcript;
-    submitQuery();
-  };
-
+  recognition.onresult = event => submitQuestion(event.results[0][0].transcript);
   recognition.onerror = event => {
-    status.textContent = `आवाज़ पहचानने में समस्या: ${event.error}`;
+    status.textContent = event.error === 'not-allowed'
+      ? 'Microphone permission was denied. You can type your question instead.'
+      : 'Could not recognize speech. Please try again or type your question.';
   };
-
-  recognition.onend = () => {
-    micButton.classList.remove('listening');
-    micButton.setAttribute('aria-label', 'Start voice input');
-  };
+  recognition.onend = () => micButton.classList.remove('listening');
 } else {
   micButton.addEventListener('click', () => {
-    status.textContent = 'इस ब्राउज़र में माइक्रोफ़ोन समर्थन उपलब्ध नहीं है। कृपया लिखकर पूछें।';
+    status.textContent = 'Voice input is not supported in this browser. You can type your question instead.';
   });
 }
