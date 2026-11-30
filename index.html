@@ -1,71 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#12372a">
-  <title>JanaVaani — Voice-First Assistant</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#133b2e">
+  <meta name="description" content="JanaVaani is a voice-first multilingual assistant prototype for finding public-service information in India.">
+  <title>JanaVaani — Your voice. Your language. Your way.</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div>
-          <h1>JanaVaani</h1>
-          <p>आवाज़ से अधिकार तक</p>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="JanaVaani home">
+      <span class="brand-icon" aria-hidden="true">ज</span>
+      <span><strong>JanaVaani</strong><small>आवाज़ से अधिकार तक</small></span>
+    </a>
+    <a class="header-link" href="#assistant">Try the prototype <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> A voice-first assistant for India</p>
+        <h1>Your voice.<br><span>Your language.</span><br>Your way.</h1>
+        <p class="hero-description">Getting useful information should feel simple. Ask JanaVaani a question by voice or text and explore a friendlier way to access everyday public-service information.</p>
+        <a class="primary-link" href="#assistant">Try the prototype <span aria-hidden="true">→</span></a>
+        <p class="language-note">Designed for India’s many languages and the people who speak them.</p>
+      </div>
+      <div class="hero-art" aria-label="A voice waveform illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="voice-card">
+          <span class="voice-symbol" aria-hidden="true">♫</span>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="voice-caption">A better way to be heard</span>
         </div>
-      </div>
-      <label class="language-select">
-        <span>Language</span>
-        <select id="language" aria-label="Choose response language">
-          <option value="en-IN">English</option>
-          <option value="hi-IN" selected>हिन्दी</option>
-          <option value="te-IN">తెలుగు</option>
-          <option value="ta-IN">தமிழ்</option>
-          <option value="bn-IN">বাংলা</option>
-          <option value="mr-IN">मराठी</option>
-          <option value="kn-IN">ಕನ್ನಡ</option>
-          <option value="ml-IN">മലയാളം</option>
-          <option value="gu-IN">ગુજરાતી</option>
-          <option value="pa-IN">ਪੰਜਾਬੀ</option>
-        </select>
-      </label>
-    </header>
-
-    <section class="chat-panel" aria-label="JanaVaani conversation">
-      <div id="messages" class="messages" aria-live="polite">
-        <article class="message assistant">
-          <div class="avatar" aria-hidden="true">J</div>
-          <div class="bubble">
-            <p>नमस्ते! मैं जनावाणी हूँ। आप अपनी आवाज़ में या लिखकर पूछ सकते हैं।</p>
-            <button class="speaker" type="button" data-speak="नमस्ते! मैं जनावाणी हूँ। आप अपनी आवाज़ में या लिखकर पूछ सकते हैं।" aria-label="Read message aloud">▶</button>
-          </div>
-        </article>
-      </div>
-
-      <div id="status" class="status" aria-live="polite"></div>
-
-      <div class="composer">
-        <button id="micButton" class="mic-button" type="button" aria-label="Start voice input">
-          <span class="mic-icon" aria-hidden="true"></span>
-        </button>
-        <label class="sr-only" for="queryInput">Ask your question</label>
-        <input id="queryInput" type="text" placeholder="अपना सवाल लिखें या बोलें..." autocomplete="off">
-        <button id="sendButton" class="send-button" type="button" aria-label="Send question">➤</button>
+        <span class="art-chip chip-one">नमस्ते</span><span class="art-chip chip-two">வணக்கம்</span><span class="art-chip chip-three">నమస్కారం</span>
       </div>
     </section>
 
-    <aside class="suggestions" aria-label="Suggested questions">
-      <h2>पूछें</h2>
-      <button type="button" data-query="मुझे खेती के लिए कौन सी सरकारी योजना मिल सकती है?">खेती की योजना</button>
-      <button type="button" data-query="आयुष्मान भारत के लिए कौन से दस्तावेज़ चाहिए?">आयुष्मान भारत</button>
-      <button type="button" data-query="बच्चे के स्कूल दाखिले की प्रक्रिया बताइए">स्कूल दाखिला</button>
-      <button type="button" data-query="आपात स्थिति में क्या करें?">आपात मदद</button>
-    </aside>
-  </main>
+    <section class="prototype" id="assistant" aria-labelledby="assistant-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE INTERACTIVE DEMO</p><h2 id="assistant-title">Ask JanaVaani</h2></div>
+        <label class="language-picker"><span>Response language</span>
+          <select id="language" aria-label="Choose language">
+            <option value="hi-IN">हिन्दी</option><option value="en-IN">English</option>
+            <option value="te-IN">తెలుగు</option><option value="ta-IN">தமிழ்</option>
+            <option value="bn-IN">বাংলা</option><option value="mr-IN">मराठी</option>
+            <option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option>
+            <option value="gu-IN">ગુજરાતી</option><option value="pa-IN">ਪੰਜਾਬੀ</option>
+          </select>
+        </label>
+      </div>
+      <div class="assistant-card">
+        <div class="chat-topline"><span class="assistant-avatar" aria-hidden="true">ज</span><div><strong>JanaVaani</strong><small><span class="live-dot"></span> Prototype assistant</small></div><span class="demo-tag">DEMO</span></div>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
+          <article class="message assistant-message"><span class="message-avatar" aria-hidden="true">ज</span><div class="bubble"><p>नमस्ते! मैं जनावाणी हूँ। सरकारी योजनाओं, स्कूल दाखिले या आपात मदद के बारे में पूछें।</p><button class="speak-button" type="button" aria-label="Read answer aloud">🔊</button></div></article>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+        <form class="composer" id="chatForm">
+          <button class="mic-button" id="micButton" type="button" aria-label="Speak your question"><span aria-hidden="true">🎙</span></button>
+          <label class="sr-only" for="queryInput">Type your question</label>
+          <input id="queryInput" name="question" placeholder="अपना सवाल लिखें या माइक से बोलें…" autocomplete="off">
+          <button class="send-button" type="submit" aria-label="Send question">Send <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="prompt-area"><span>Try asking</span><div class="suggestions">
+          <button type="button" data-query="मुझे खेती के लिए कौन सी सरकारी योजना मिल सकती है?">🌾 खेती की योजना</button>
+          <button type="button" data-query="आयुष्मान भारत के लिए कौन से दस्तावेज़ चाहिए?">＋ आयुष्मान भारत</button>
+          <button type="button" data-query="बच्चे के स्कूल दाखिले के लिए क्या चाहिए?">▤ स्कूल दाखिला</button>
+          <button type="button" data-query="आपात स्थिति में क्या करें?">♡ आपात मदद</button>
+        </div></div>
+      </div>
+      <p class="prototype-note">This is a front-end demonstration with sample responses—not a connected AI service or an official government resource.</p>
+    </section>
 
+    <section class="why-section" aria-labelledby="why-title">
+      <p class="eyebrow">BUILT AROUND PEOPLE</p><h2 id="why-title">Information should meet you where you are.</h2>
+      <div class="feature-grid">
+        <article><span aria-hidden="true">◖</span><h3>Speak naturally</h3><p>Ask a question out loud, or type if that works better for you.</p></article>
+        <article><span aria-hidden="true">अ</span><h3>Choose your language</h3><p>Explore a multilingual interface built with India’s linguistic diversity in mind.</p></article>
+        <article><span aria-hidden="true">✓</span><h3>Keep it understandable</h3><p>Clear, concise answers help make the next step easier to understand.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>© JanaVaani · Open-source prototype</span><a href="https://github.com/sree-greeshma/JanaVaani">View the project on GitHub ↗</a></footer>
   <script src="app.js"></script>
 </body>
 </html>
