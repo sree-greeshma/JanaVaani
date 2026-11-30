@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12372a">
+  <title>JanaVaani — Voice-First Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <h1>JanaVaani</h1>
+          <p>आवाज़ से अधिकार तक</p>
+        </div>
+      </div>
+      <label class="language-select">
+        <span>Language</span>
+        <select id="language" aria-label="Choose response language">
+          <option value="en-IN">English</option>
+          <option value="hi-IN" selected>हिन्दी</option>
+          <option value="te-IN">తెలుగు</option>
+          <option value="ta-IN">தமிழ்</option>
+          <option value="bn-IN">বাংলা</option>
+          <option value="mr-IN">मराठी</option>
+          <option value="kn-IN">ಕನ್ನಡ</option>
+          <option value="ml-IN">മലയാളം</option>
+          <option value="gu-IN">ગુજરાતી</option>
+          <option value="pa-IN">ਪੰਜਾਬੀ</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="chat-panel" aria-label="JanaVaani conversation">
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="message assistant">
+          <div class="avatar" aria-hidden="true">J</div>
+          <div class="bubble">
+            <p>नमस्ते! मैं जनावाणी हूँ। आप अपनी आवाज़ में या लिखकर पूछ सकते हैं।</p>
+            <button class="speaker" type="button" data-speak="नमस्ते! मैं जनावाणी हूँ। आप अपनी आवाज़ में या लिखकर पूछ सकते हैं।" aria-label="Read message aloud">▶</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <div class="composer">
+        <button id="micButton" class="mic-button" type="button" aria-label="Start voice input">
+          <span class="mic-icon" aria-hidden="true"></span>
+        </button>
+        <label class="sr-only" for="queryInput">Ask your question</label>
+        <input id="queryInput" type="text" placeholder="अपना सवाल लिखें या बोलें..." autocomplete="off">
+        <button id="sendButton" class="send-button" type="button" aria-label="Send question">➤</button>
+      </div>
+    </section>
+
+    <aside class="suggestions" aria-label="Suggested questions">
+      <h2>पूछें</h2>
+      <button type="button" data-query="मुझे खेती के लिए कौन सी सरकारी योजना मिल सकती है?">खेती की योजना</button>
+      <button type="button" data-query="आयुष्मान भारत के लिए कौन से दस्तावेज़ चाहिए?">आयुष्मान भारत</button>
+      <button type="button" data-query="बच्चे के स्कूल दाखिले की प्रक्रिया बताइए">स्कूल दाखिला</button>
+      <button type="button" data-query="आपात स्थिति में क्या करें?">आपात मदद</button>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
