@@ -1,59 +1,31 @@
 # JanaVaani
 
-**Voice-First Multilingual AI Assistant for India**
+**Your voice. Your language. Your way.** JanaVaani is a voice-first multilingual assistant prototype designed to make public-service information easier to explore across India.
 
-JanaVaani is a voice-first digital assistant designed to help people across India access essential public information in their preferred language. It uses speech recognition, multilingual natural-language understanding, and text-to-speech to reduce barriers caused by language, literacy, and limited access to digital services.
+## Problem statement
 
-## Problem Statement
+Many people face barriers when trying to access public-service information: content may be difficult to find, available only in languages they do not use comfortably, or presented in text-heavy interfaces. People who prefer speaking to typing can find these services especially difficult to navigate. JanaVaani explores a more approachable experience: users can ask questions by voice or text, choose a language, and receive concise guidance.
 
-Millions of people in India face difficulty navigating public services, government schemes, healthcare information, and everyday digital workflows because information is often available in limited languages and in text-heavy formats. Rural residents, older citizens, migrant workers, and low-literacy users may lack confidence in typing or reading English or formal interfaces.
+## Try the website
 
-JanaVaani addresses this gap by providing a simple voice-first experience that:
+When GitHub Pages is enabled for this repository, the site is available at:
 
-- accepts spoken questions in Indian languages;
-- understands the user's intent and preferred language;
-- returns clear, concise answers in that language;
-- supports a keyboard/text fallback for accessibility;
-- makes important information easier to discover and act upon.
+**https://sree-greeshma.github.io/JanaVaani/**
 
-The initial prototype focuses on common public-service queries such as schemes, healthcare, agriculture, education, disaster guidance, and document requirements.
+The prototype is on the home page. Select **Try the prototype**, choose a language, then type a question or choose one of the sample prompts. Microphone input requires browser support and microphone permission; it generally requires HTTPS or localhost.
 
-## Objectives
+## What the prototype does
 
-1. Allow users to speak or type requests naturally.
-2. Detect and preserve multilingual context.
-3. Present short, understandable answers.
-4. Provide language and text-size controls.
-5. Listen for browser-verified voice input and read responses aloud.
-6. Include visible confidence and demo-safety boundaries, because public guidance must be verified with official sources.
-
-## MVP Scope
-
-### Included
-
-- Voice input using the Web Speech API
-- Language selection for Hindi, English, Telugu, Tamil, Bengali, Marathi, Kannada, Malayalam, Gujarati, and Punjabi
-- Text input fallback
-- Local demonstration responses for supported public-service topics
+- Responsive project landing page with an embedded interactive Q&A demo
+- Sample answers for agriculture, health scheme, school admission, and emergency topics
+- Text input and suggested questions
+- Browser speech recognition when supported
 - Text-to-speech playback
-- Responsive, accessible interface
-- Conversation history in the current browser session
+- Hindi and English sample answers; other listed languages are available as speech-recognition/synthesis settings, but translated demo answers are not yet implemented
 
-### Not included in the prototype
+## Run locally
 
-- Backend AI model integration
-- Real-time government API integration
-- Authentication or personal profile storage
-- Medical or legal advice systems
-- Production-grade speech translation
-
-## Safety Notice
-
-JanaVaani is a prototype. It must not replace official government portals, qualified medical professionals, or emergency services. All urgent or life-threatening situations should be directed to local emergency numbers and official authorities.
-
-## Run Locally
-
-Open `index.html` in a modern browser. Microphone features work best in a secure context (`https://`) or on `localhost`.
+Open `index.html` in a browser, or serve this directory locally:
 
 ```bash
 python3 -m http.server 8080
@@ -61,32 +33,24 @@ python3 -m http.server 8080
 
 Then visit `http://localhost:8080`.
 
-## Tech Stack
+## Important limitations
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Web Speech API
-- Web Speech Synthesis API
+This is a static front-end prototype. It is not connected to an AI model, live government data, or official services. Replies are curated examples and must not be treated as authoritative. Verify current eligibility, documents, and deadlines with official government sources. In an immediate emergency in India, call 112.
 
-## Project Structure
+## Project files
 
-```text
-JanaVaani/
-├── index.html
-├── styles.css
-├── app.js
-├── README.md
-├── LICENSE
-└── .gitignore
-```
+- `index.html` — landing page and embedded prototype
+- `styles.css` — responsive visual design
+- `app.js` — chat demo and browser speech features
 
-## Future Roadmap
+## Future directions
 
-- Add server-side speech-to-text and translation
-- Integrate verified government, health, and agricultural data feeds
-- Add citations and source freshness indicators
-- Build an offline knowledge pack
-- Add regional language models
-- Add conversation memory and accessibility preferences
-- Introduce analytics with privacy-preserving opt-in
+- Connect a multilingual model and verified, cited public information sources
+- Expand carefully reviewed translations
+- Add offline support and regional language testing
+- Provide source links and freshness dates for information
+- Apply privacy-by-design before collecting any user data
+
+## License
+
+MIT. See [LICENSE](LICENSE).
